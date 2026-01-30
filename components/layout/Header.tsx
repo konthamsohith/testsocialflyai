@@ -16,7 +16,7 @@ export default function Header({ title = 'Dashboard' }: HeaderProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   return (
-    <header className="h-20 bg-white fixed top-0 right-0 left-64 z-10 font-inter">
+    <header className="h-20 bg-white fixed top-0 right-0 left-64 z-50 font-inter">
       <div className="h-full px-8 flex items-center justify-between gap-6">
 
         {/* Left Section: Account Selector (Brand) - now dominant on left */}
@@ -55,39 +55,39 @@ export default function Header({ title = 'Dashboard' }: HeaderProps) {
         {/* Right Section */}
         <div className="flex items-center gap-4">
           <div className="relative">
-            <button 
+            <button
               onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
               className={`w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-50 relative transition-colors ${isNotificationsOpen ? 'bg-slate-50' : ''}`}
             >
-               <div className="w-6 h-6 relative">
-                  <Image
-                      src="/assets/inappicons/notifications.svg"
-                      alt="Notifications"
-                      fill
-                      className="object-contain"
-                  />
-               </div>
-               {/* Notification Dot - positioned relative to button */}
+              <div className="w-6 h-6 relative">
+                <Image
+                  src="/assets/inappicons/notifications.svg"
+                  alt="Notifications"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+              {/* Notification Dot - positioned relative to button */}
               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
             </button>
             <NotificationsPopup isOpen={isNotificationsOpen} onClose={() => setIsNotificationsOpen(false)} />
           </div>
-          
+
           <div className="w-px h-8 bg-slate-200 mx-1"></div>
 
           <div className="relative">
-             <button 
-                onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-             >
-                <div className={`w-10 h-10 rounded-full bg-slate-200 overflow-hidden border-2 transition-colors ${isProfileOpen ? 'border-primary' : 'border-white'} shadow-sm`}>
-                    <Image
-                        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=faces"
-                        alt="Profile"
-                        width={40}
-                        height={40}
-                    />
-                </div>
+            <button
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+            >
+              <div className={`w-10 h-10 rounded-full bg-slate-200 overflow-hidden border-2 transition-colors ${isProfileOpen ? 'border-primary' : 'border-white'} shadow-sm`}>
+                <Image
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=faces"
+                  alt="Profile"
+                  width={40}
+                  height={40}
+                />
+              </div>
             </button>
             <ProfilePopup isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} />
           </div>

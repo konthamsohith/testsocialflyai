@@ -125,7 +125,7 @@ export default function InspirationPage() {
                     </button>
                 </div>
 
-                <div className="flex-1 max-w-7xl mx-auto w-full flex items-start">
+                <div className="flex-1 w-full flex items-start">
 
                     {/* LEFT SIDEBAR - FILTERS */}
                     <div className="w-72 flex-shrink-0">
